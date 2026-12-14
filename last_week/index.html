@@ -24,10 +24,7 @@
                     <p class="hero-text">Computer Science Major Pursuing A Research Position</p>
                     <h1>Dallin <span>Beus.</span></h1>
                     <p class="hero-copy">Computer Science Major preparing for a doctoral program while building clear, responsive, and practical web experiences.</p>
-                    <div class="hero-button">
-                        <a class="btn btn-primary" href="#projects">View My Projects</a>
-                        <a class="btn btn-outline" href="Dallin_Beus_Resume.pdf">Download Resume</a>
-                    </div>
+                    <div class="hero-button" id="hero-buttons"></div>
                 </div>
                 <div class="photo-wrap">
                     <img class="hero-image" src="my_image_best.jpg" alt="Dallin Beus smiling">
@@ -36,18 +33,12 @@
 
             <div class="quick-profile">
                 <h2>Quick Profile</h2>
-                <div class="stats">
-                    <div class="stat"><strong>03</strong><span>Featured projects</span></div>
-                    <div class="stat"><strong>04</strong><span>Skill groups</span></div>
-                    <div class="stat"><strong>∞</strong><span>Things I enjoy</span></div>
-                </div>
+                <div class="stats" id="hero-stats"></div>
             </div>
         </section>
 
         <section id="get-to-know" class="section-boxed section-centered">
-            <span class="section-label">About me</span>
-            <h2 class="section-title">Getting to know <span class="title-accent">Dallin</span></h2>
-            <p class="section-subtitle">A compact section that stays on the same flowing page.</p>
+            <div id="get-to-know-heading"></div>
 
             <div class="profile-grid">
                 <div class="photo-wrap photo-wrap-small">
@@ -55,135 +46,35 @@
                 </div>
 
                 <div class="profile-content">
-                    <div class="stats">
-                        <div class="stat"><strong>01</strong><span>Major</span></div>
-                        <div class="stat"><strong>03</strong><span>Projects</span></div>
-                        <div class="stat"><strong>∞</strong><span>Interests</span></div>
-                    </div>
-
-                    <div class="tabs">
-                        <button class="tab-btn active" data-tab="personal">Personal</button>
-                        <button class="tab-btn" data-tab="professional">Professional</button>
-                        <button class="tab-btn" data-tab="approach">Approach</button>
-                    </div>
-
-                    <div class="tab-panel active" id="tab-personal"><p>Write a sentence or two about yourself here.</p></div>
-                    <div class="tab-panel" id="tab-professional"><p>Write a sentence or two about your professional goals here.</p></div>
-                    <div class="tab-panel" id="tab-approach"><p>Write a sentence or two about how you work here.</p></div>
+                    <div class="stats" id="profile-stats"></div>
+                    <div class="tabs" id="tabs"></div>
+                    <div id="tab-panels"></div>
                 </div>
             </div>
         </section>
 
         <section id="skills" class="section">
-            <div class="section-header">
-                <div id="skills-heading"></div>
-                <p class="section-intro">Built responsive layouts, interactive filters, navigation systems, and dynamic content with JavaScript.</p>
-            </div>
-
-            <div class="filters" data-group="skills">
-                <button class="filter-btn active" data-filter="all">All skills</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="tools">Tools</button>
-                <button class="filter-btn" data-filter="strengths">Strengths</button>
-            </div>
-
+            <div class="section-header" id="skills-heading"></div>
+            <div class="filters" id="skills-filters" data-group="skills"></div>
             <div class="skill-grid" id="skills-grid"></div>
-            </section>
+        </section>
 
         <section id="projects" class="section-boxed section-centered">
-            <span class="section-label">Selected work</span>
-            <h2 class="section-title">Projects I've <span class="title-accent">built</span></h2>
-            <p class="section-subtitle">A visual collection of school, web, and personal projects.</p>
-
-            <div class="filters filters-centered" data-group="projects">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="school">School</button>
-                <button class="filter-btn" data-filter="web">Web</button>
-                <button class="filter-btn" data-filter="personal">Personal</button>
-            </div>
-
-            <div class="project-grid" id="projects-grid">
-                <article class="card project-card project-featured" data-category="school">
-                    <div class="project-image">Featured project image</div>
-                    <div class="project-info">
-                        <span class="project-tag">Featured</span>
-                        <h3>Eternal Quest</h3>
-                        <p>A C# goal tracker built with inheritance and polymorphism.</p>
-                        <dl class="project-details">
-                            <dt>Goal:</dt><dd>Track simple, eternal, and checklist goals.</dd>
-                            <dt>Built:</dt><dd>Menu loop, save and load, and a leveling system.</dd>
-                            <dt>Learned:</dt><dd>How base classes remove duplicate code.</dd>
-                        </dl>
-                        <span class="project-tag">School · C# · OOP</span>
-                        <div class="project-links"><a href="#">View code →</a></div>
-                    </div>
-                </article>
-
-                <article class="card project-card" data-category="web">
-                    <div class="project-image">Project image</div>
-                    <div class="project-info">
-                        <h3>Portfolio Site</h3>
-                        <p>This responsive portfolio built with HTML, CSS, and JavaScript.</p>
-                        <span class="project-tag">Web</span>
-                    </div>
-                </article>
-
-                <article class="card project-card" data-category="personal">
-                    <div class="project-image">Project image</div>
-                    <div class="project-info">
-                        <h3>Personal Project</h3>
-                        <p>A place to experiment with an idea, a hobby, or a visual concept.</p>
-                        <span class="project-tag">Personal</span>
-                    </div>
-                </article>
-            </div>
+            <div id="projects-heading"></div>
+            <div class="filters filters-centered" id="projects-filters" data-group="projects"></div>
+            <div class="project-grid" id="projects-grid"></div>
         </section>
 
         <div class="divider-line"><a class="divider-arrow" href="#experience">↓</a></div>
 
         <section id="experience" class="section">
-            <div class="section-header">
-                <div>
-                    <span class="section-label">Experience</span>
-                    <h2 class="section-title">What I've <span class="title-accent">learned</span></h2>
-                </div>
-                <p class="section-intro">Experience does not have to be a technology job to show reliability, teamwork, and problem solving.</p>
-            </div>
-
-            <div class="experience-row">
-                <span class="experience-date">2026—Now</span>
-                <div>
-                    <h3>Computer Science Student</h3>
-                    <p>Developing programming, web design, and problem-solving skills through coursework and personal projects.</p>
-                </div>
-                <span class="experience-tag">Education</span>
-            </div>
-
-            <div class="experience-row">
-                <span class="experience-date">Previous</span>
-                <div>
-                    <h3>Work, service, or leadership experience</h3>
-                    <p>Replace this with a role that shows communication, responsibility, or teamwork.</p>
-                </div>
-                <span class="experience-tag">Experience</span>
-            </div>
+            <div class="section-header" id="experience-heading"></div>
+            <div id="experience-list"></div>
         </section>
 
         <section id="fun" class="section-boxed">
-            <div class="section-header">
-                <div>
-                    <span class="section-label">Outside the work</span>
-                    <h2 class="section-title">The <span class="title-accent title-accent-brown">fun</span> side</h2>
-                </div>
-                <p class="section-intro">A small photo-led collection of interests, places, and things that make the site feel like you.</p>
-            </div>
-
-            <div class="fun-grid">
-                <div class="fun-tile fun-hobbies"><h3>Hobbies</h3><p>Photo or visual collection</p></div>
-                <div class="fun-tile fun-favorites"><h3>Favorites</h3><p>Music · food · films</p></div>
-                <div class="fun-tile fun-places"><h3>Places</h3><p>Travel or outdoors</p></div>
-                <div class="fun-tile fun-random"><h3>Random facts</h3><p>A little personality</p></div>
-            </div>
+            <div class="section-header" id="fun-heading"></div>
+            <div class="fun-grid" id="fun-grid"></div>
         </section>
     </main>
 
@@ -200,11 +91,7 @@
             <div>
                 <h3 class="footer-brand">Dallin Beus.</h3>
                 <p>Still learning.<br><strong>Still building.</strong><br>Computer Science major exploring thoughtful design and practical technology.</p>
-                <div class="footer-socials">
-                    <a href="https://www.linkedin.com/in/dallin-beus-11ba23335/" target="_blank">in</a>
-                    <a href="https://github.com/Dabeus99" target="_blank">GH</a>
-                    <a href="mailto:beu22005@byui.edu">@</a>
-                </div>
+                <div class="footer-socials" id="footer-socials"></div>
             </div>
 
             <div>
@@ -214,18 +101,17 @@
 
             <div>
                 <h4>Contact</h4>
-                <p>Email<br><strong>beu22005@byui.edu</strong></p>
-                <p>Location<br><strong>Idaho, USA</strong></p>
+                <div id="footer-contact"></div>
             </div>
 
             <div>
                 <h4>Education</h4>
-                <p>Computer Science major at Brigham Young University–Idaho.<br><strong>Currently learning:</strong> web development, programming, and user-centered design.</p>
+                <div id="footer-education"></div>
             </div>
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 Dallin Beus. All rights reserved.</p>
+            <p id="footer-copyright"></p>
             <a class="back-to-top" href="#about">↑</a>
         </div>
     </footer>

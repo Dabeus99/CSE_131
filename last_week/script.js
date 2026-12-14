@@ -43,7 +43,7 @@ const projects = [
             { term: "Built:", text: "Menu loop, save and load, and a leveling system." },
             { term: "Learned:", text: "How base classes remove duplicate code." }
         ],
-        codeUrl: "#"
+        codeUrl: "https://github.com/Dabeus99"
     },
     {
         title: "Portfolio Site",
@@ -77,17 +77,52 @@ const experiences = [
 ];
 
 const funTiles = [
-    { key: "hobbies", title: "Hobbies", subtitle: "Photo or visual collection" },
-    { key: "favorites", title: "Favorites", subtitle: "Music · food · films" },
-    { key: "places", title: "Places", subtitle: "Travel or outdoors" },
-    { key: "random", title: "Random facts", subtitle: "A little personality" }
+    {
+        key: "family",
+        title: "Family",
+        subtitle: "The people who keep me grounded",
+        image: "family_shot.jfif",
+        alt: "Dallin with family"
+    },
+    {
+        key: "personality",
+        title: "Fun Times",
+        subtitle: "I do not take myself too seriously",
+        image: "fun_times.jfif",
+        alt: "Dallin enjoying a funny moment"
+    },
+    {
+        key: "family-member",
+        title: "Family",
+        subtitle: "The people who have supported me",
+        image: "mother.jfif",
+        alt: "Dallin with his mother"
+    },
+    {
+        key: "professional",
+        title: "Outside the Work",
+        subtitle: "A little more about me",
+        image: "professional.jfif",
+        alt: "Dallin in a personal portrait"
+    }
 ];
 
 const funFacts = [
     "I enjoy learning how technology can solve practical problems.",
     "I am preparing for a doctoral program.",
     "I enjoy combining creativity with technical problem solving.",
-    "I am interested in research and user-friendly technology."
+    "I am interested in research and user-friendly technology.",
+    "I enjoy freestyle roller dancing, which involves dancing on roller skates.",
+    "I am trained in the physical components of yoga and earned a certification from my instructor.",
+    "My favorite place I have visited is Alaska, where I spent an entire summer with my family.",
+    "School turn me into a movie buff. I enjoy searching across many genres for well-told stories.",
+    "My favorite book series is currently Red Rising.",
+    "I enjoy older-style music with strong vocal performances.",
+    "I enjoy musicals",
+    "I am working toward the goal of entering a doctoral program.",
+    "I am surprisingly good at building muscle. I rarely go to the gym, but I am naturally athletic.",
+
+
 ];
 
 const profileTabs = [
@@ -239,7 +274,7 @@ function createSectionHeading(content) {
 
     const title = `
         <span class="section-label">${escapeHtml(content.label)}</span>
-        <h2 class="section-title">
+        <h2 id="${escapeHtml(content.containerId)}-title" class="section-title">
             ${escapeHtml(content.plainText)}
             <span class="title-accent${accentClass}">
                 ${escapeHtml(content.accentText)}
@@ -294,7 +329,8 @@ function createFilterButton(label, filter, active) {
     return `
         <button type="button"
                 class="filter-btn${activeClass}"
-                data-filter="${escapeHtml(filter)}">
+                data-filter="${escapeHtml(filter)}"
+                aria-pressed="${active}">
             ${escapeHtml(label)}
         </button>
     `;
@@ -379,10 +415,16 @@ function createExperienceRow(experience) {
 
 function createFunTile(tile) {
     return `
-        <div class="fun-tile fun-${escapeHtml(tile.key)}">
-            <h3>${escapeHtml(tile.title)}</h3>
-            <p>${escapeHtml(tile.subtitle)}</p>
-        </div>
+        <article class="fun-tile fun-${escapeHtml(tile.key)}">
+            <img
+                src="${escapeHtml(tile.image)}"
+                alt="${escapeHtml(tile.alt)}"
+            >
+            <div class="fun-tile-content">
+                <h3>${escapeHtml(tile.title)}</h3>
+                <p>${escapeHtml(tile.subtitle)}</p>
+            </div>
+        </article>
     `;
 }
 
@@ -392,7 +434,10 @@ function createTabButton(tab, active) {
     return `
         <button type="button"
                 class="tab-btn${activeClass}"
+                id="tab-button-${escapeHtml(tab.id)}"
+                role="tab"
                 data-tab="${escapeHtml(tab.id)}"
+                aria-controls="tab-${escapeHtml(tab.id)}"
                 aria-selected="${active}">
             ${escapeHtml(tab.label)}
         </button>
@@ -404,7 +449,10 @@ function createTabPanel(tab, active) {
 
     return `
         <div class="tab-panel${activeClass}"
-             id="tab-${escapeHtml(tab.id)}">
+             id="tab-${escapeHtml(tab.id)}"
+             role="tabpanel"
+             aria-labelledby="tab-button-${escapeHtml(tab.id)}"
+             ${active ? "" : "hidden"}>
             <p>${escapeHtml(tab.text)}</p>
         </div>
     `;
@@ -588,10 +636,14 @@ function setupFilters() {
             }
 
             filterBar.querySelectorAll(".filter-btn").forEach((otherButton) => {
+                const isActive = otherButton === button;
+
                 otherButton.classList.toggle(
                     "active",
-                    otherButton === button
+                    isActive
                 );
+
+                otherButton.setAttribute("aria-pressed", isActive);
             });
 
             const grid = document.getElementById(
@@ -637,10 +689,10 @@ function setupTabs() {
         });
 
         document.querySelectorAll(".tab-panel").forEach((panel) => {
-            panel.classList.toggle(
-                "active",
-                panel.id === `tab-${selectedTab.dataset.tab}`
-            );
+            const active = panel.id === `tab-${selectedTab.dataset.tab}`;
+
+            panel.classList.toggle("active", active);
+            panel.hidden = !active;
         });
     });
 }
@@ -680,11 +732,19 @@ function setupActiveNavigation() {
             }
 
             links.forEach((link) => {
+                const active = link.getAttribute("href") ===
+                    `#${visible.target.id}`;
+
                 link.classList.toggle(
                     "active",
-                    link.getAttribute("href") ===
-                    `#${visible.target.id}`
+                    active
                 );
+
+                if (active) {
+                    link.setAttribute("aria-current", "location");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
             });
         },
         {

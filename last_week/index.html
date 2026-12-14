@@ -4,28 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dallin Beus | Portfolio</title>
+    <meta name="description" content="Portfolio of Dallin Beus, a Computer Science major pursuing a research position and preparing for a doctoral program.">
+    <meta name="theme-color" content="#2F5D43">
+    <link rel="icon" type="image/png" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <script type="module" src="script.js"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
-        <img class="icon" src="logo.png" alt="DB logo">
-        <button id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
-            Menu
-        </button>
-        <nav class="nav-bar" id="site-nav">
+        <a class="brand-link" href="#about" aria-label="Dallin Beus, return to the top of the page">
+            <img class="icon" src="logo.png" alt="DB logo">
+        </a>
+        <nav class="nav-bar" id="site-nav" aria-label="Primary navigation">
             <ul id="nav-links"></ul>
         </nav>
     </header>
 
-    <main>
-        <section id="about">
+    <main id="main-content">
+        <section id="about" aria-labelledby="about-title">
             <div class="about">
                 <div class="text">
                     <p class="hero-text">Computer Science Major Pursuing A Research Position</p>
-                    <h1>Dallin <span>Beus.</span></h1>
+                    <h1 id="about-title">Dallin <span>Beus.</span></h1>
                     <p class="hero-copy">Computer Science Major preparing for a doctoral program while building clear, responsive, and practical web experiences.</p>
                     <div class="hero-button" id="hero-buttons"></div>
                 </div>
@@ -40,51 +43,49 @@
             </div>
         </section>
 
-        <section id="get-to-know" class="section-boxed section-centered">
+        <section id="get-to-know" class="section-boxed section-centered" aria-labelledby="get-to-know-heading-title">
             <div id="get-to-know-heading"></div>
 
             <div class="profile-grid">
                 <div class="photo-wrap photo-wrap-small">
-                    <img class="hero-image" src="my_image_best.jpg" alt="Dallin Beus smiling">
+                    <img class="hero-image" src="my_image_best.jpg" alt="">
                 </div>
 
                 <div class="profile-content">
                     <div class="stats" id="profile-stats"></div>
-                    <div class="tabs" id="tabs"></div>
+                    <div class="tabs" id="tabs" role="tablist" aria-label="About information"></div>
                     <div id="tab-panels"></div>
                 </div>
             </div>
         </section>
 
-        <section id="skills" class="section">
+        <section id="skills" class="section" aria-labelledby="skills-heading-title">
             <div class="section-header" id="skills-heading"></div>
             <div class="filters" id="skills-filters" data-group="skills"></div>
             <div class="skill-grid" id="skills-grid"></div>
         </section>
 
-        <section id="projects" class="section-boxed section-centered">
+        <section id="projects" class="section-boxed section-centered" aria-labelledby="projects-heading-title">
             <div id="projects-heading"></div>
             <div class="filters filters-centered" id="projects-filters" data-group="projects"></div>
             <div class="project-grid" id="projects-grid"></div>
         </section>
 
-        <div class="divider-line"><a class="divider-arrow" href="#experience">↓</a></div>
+        <div class="divider-line"><a class="divider-arrow" href="#experience" aria-label="Continue to the experience section">↓</a></div>
 
-        <section id="experience" class="section">
+        <section id="experience" class="section" aria-labelledby="experience-heading-title">
             <div class="section-header" id="experience-heading"></div>
             <div id="experience-list"></div>
         </section>
 
-        <section id="fun" class="section-boxed">
+        <section id="fun" class="section-boxed" aria-labelledby="fun-heading-title">
             <div class="section-header" id="fun-heading"></div>
             <div class="fun-grid" id="fun-grid"></div>
             <div id="fun-fact-area">
-                <button id="fun-fact-button" type="button">
+                <button id="fun-fact-button" type="button" aria-controls="fun-fact">
                         Show Fun Fact
                 </button>
-                <p id="fun-fact-button" type="button">
-                    Show a Fun Fact
-                </p>
+                <p id="fun-fact" aria-live="polite"></p>
             </div>
         </section>
     </main>
@@ -105,10 +106,10 @@
                 <div class="footer-socials" id="footer-socials"></div>
             </div>
 
-            <div>
+            <nav aria-label="Footer navigation">
                 <h4>Navigation</h4>
                 <ul id="footer-nav"></ul>
-            </div>
+            </nav>
 
             <div>
                 <h4>Contact</h4>
@@ -123,7 +124,7 @@
 
         <div class="footer-bottom">
             <p id="footer-copyright"></p>
-            <a class="back-to-top" href="#about">↑</a>
+            <a class="back-to-top" href="#about" aria-label="Back to the top of the page">↑</a>
         </div>
     </footer>
 </body>

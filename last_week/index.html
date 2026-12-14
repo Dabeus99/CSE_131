@@ -12,7 +12,10 @@
 <body>
     <header>
         <img class="icon" src="logo.png" alt="DB logo">
-        <nav class="nav-bar">
+        <button id="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false">
+            Menu
+        </button>
+        <nav class="nav-bar" id="site-nav">
             <ul id="nav-links"></ul>
         </nav>
     </header>
@@ -75,6 +78,14 @@
         <section id="fun" class="section-boxed">
             <div class="section-header" id="fun-heading"></div>
             <div class="fun-grid" id="fun-grid"></div>
+            <div id="fun-fact-area">
+                <button id="fun-fact-button" type="button">
+                        Show Fun Fact
+                </button>
+                <p id="fun-fact-button" type="button">
+                    Show a Fun Fact
+                </p>
+            </div>
         </section>
     </main>
 

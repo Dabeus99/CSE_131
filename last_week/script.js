@@ -1,6 +1,6 @@
 "use strict";
 
-/*DATA*/
+/* DATA */
 
 const siteInfo = {
     name: "Dallin Beus"
@@ -47,14 +47,14 @@ const projects = [
     },
     {
         title: "Portfolio Site",
-        description: "This responsive portfolio built with HTML, CSS, and JavaScript.",
+        description: "A responsive portfolio built with HTML, CSS, and JavaScript.",
         category: "web",
         featured: false,
         tags: ["Web"]
     },
     {
         title: "Personal Project",
-        description: "A place to experiment with an idea, a hobby, or a visual concept.",
+        description: "A place to experiment with an idea, hobby, or visual concept.",
         category: "personal",
         featured: false,
         tags: ["Personal"]
@@ -83,16 +83,50 @@ const funTiles = [
     { key: "random", title: "Random facts", subtitle: "A little personality" }
 ];
 
+const funFacts = [
+    "I enjoy learning how technology can solve practical problems.",
+    "I am preparing for a doctoral program.",
+    "I enjoy combining creativity with technical problem solving.",
+    "I am interested in research and user-friendly technology."
+];
+
 const profileTabs = [
-    { id: "personal", label: "Personal", text: "Write a sentence or two about yourself here." },
-    { id: "professional", label: "Professional", text: "Write a sentence or two about your professional goals here." },
-    { id: "approach", label: "Approach", text: "Write a sentence or two about how you work here." }
+    {
+        id: "personal",
+        label: "Personal",
+        text: "Learn about the interests and experiences that have shaped who I am."
+    },
+    {
+        id: "professional",
+        label: "Professional",
+        text: "Learn about my Computer Science education, research goals, and professional direction."
+    },
+    {
+        id: "approach",
+        label: "Approach",
+        text: "See how I use organization, creativity, and problem solving when building technology."
+    }
 ];
 
 const socialLinks = [
-    { label: "in", title: "LinkedIn", url: "https://www.linkedin.com/in/dallin-beus-11ba23335/", newTab: true },
-    { label: "GH", title: "GitHub", url: "https://github.com/Dabeus99", newTab: true },
-    { label: "@", title: "Email", url: "mailto:beu22005@byui.edu", newTab: false }
+    {
+        label: "in",
+        title: "LinkedIn",
+        url: "https://www.linkedin.com/in/dallin-beus-11ba23335/",
+        newTab: true
+    },
+    {
+        label: "GH",
+        title: "GitHub",
+        url: "https://github.com/Dabeus99",
+        newTab: true
+    },
+    {
+        label: "@",
+        title: "Email",
+        url: "mailto:beu22005@byui.edu",
+        newTab: false
+    }
 ];
 
 const contactItems = [
@@ -101,65 +135,66 @@ const contactItems = [
 ];
 
 const education = {
-    text: "Computer Science major at Brigham Young University–Idaho.",
+    text: "Computer Science major at Brigham Young University Idaho.",
     learning: "web development, programming, and user-centered design."
 };
 
-/* One entry per section heading. "split" puts the blurb on the right,
-   "centered" puts it under the title. */
 const sectionContent = {
-    getToKnow: {
-        containerId: "get-to-know-heading",
-        layout: "centered",
-        label: "About me",
-        plainText: "Getting to know",
-        accentText: "Dallin",
-        text: "A compact section that stays on the same flowing page."
-    },
-    skills: {
-        containerId: "skills-heading",
-        layout: "split",
-        label: "Skills",
-        plainText: "What I'm",
-        accentText: "building",
-        text: "Built responsive layouts, interactive filters, navigation systems, and dynamic content with JavaScript."
-    },
-    projects: {
-        containerId: "projects-heading",
-        layout: "centered",
-        label: "Selected work",
-        plainText: "Projects I've",
-        accentText: "built",
-        text: "A visual collection of school, web, and personal projects."
-    },
-    experience: {
-        containerId: "experience-heading",
-        layout: "split",
-        label: "Experience",
-        plainText: "What I've",
-        accentText: "learned",
-        text: "Experience does not have to be a technology job to show reliability, teamwork, and problem solving."
-    },
-    fun: {
-        containerId: "fun-heading",
-        layout: "split",
-        label: "Outside the work",
-        plainText: "The",
-        accentText: "fun",
-        accentClass: "title-accent-brown",
-        endText: "side",
-        text: "A small photo-led collection of interests, places, and things that make the site feel like you."
-    }
+   getToKnow: {
+    containerId: "get-to-know-heading",
+    layout: "centered",
+    label: "About me",
+    plainText: "Getting to know",
+    accentText: "Dallin",
+    text: "Learn more about my background, goals, interests, and approach to learning technology."
+},
+
+skills: {
+    containerId: "skills-heading",
+    layout: "split",
+    label: "Skills",
+    plainText: "What I'm",
+    accentText: "building",
+    text: "Explore the tools and strengths I use to build responsive websites, organize information, and solve practical problems."
+},
+
+projects: {
+    containerId: "projects-heading",
+    layout: "centered",
+    label: "Selected work",
+    plainText: "Projects I've",
+    accentText: "built",
+    text: "Browse projects that show how I turn ideas into practical, responsive, and user-focused experiences."
+},
+
+experience: {
+    containerId: "experience-heading",
+    layout: "split",
+    label: "Experience",
+    plainText: "What I've",
+    accentText: "learned",
+    text: "See how my education, work, service, and leadership experiences have strengthened my communication, teamwork, and problem-solving skills."
+},
+
+fun: {
+    containerId: "fun-heading",
+    layout: "split",
+    label: "Outside the work",
+    plainText: "The",
+    accentText: "fun",
+    accentClass: "title-accent-brown",
+    endText: "side",
+    text: "Get to know the interests, places, and experiences that influence how I think, learn, and create."
+}
 };
 
-/* Which filter bar belongs to which data */
 const filterGroups = [
     { containerId: "skills-filters", items: skills, allLabel: "All skills" },
     { containerId: "projects-filters", items: projects, allLabel: "All" }
 ];
 
 
-/* HELPERS Small, general-purpose functions used everywhere.*/
+/* HELPERS */
 
 function escapeHtml(text) {
     return String(text)
@@ -182,66 +217,66 @@ function getUniqueCategories(items) {
     return [...new Set(items.map((item) => item.category))];
 }
 
-/* Safely put HTML in an element. A wrong id logs a warning
-   instead of crashing the rest of the script. */
 function renderInto(elementId, html) {
     const element = document.getElementById(elementId);
 
-    if (!element) {
-        console.warn(`renderInto: no element with id "${elementId}"`);
-        return;
+    if (element) {
+        element.innerHTML = html;
     }
-
-    element.innerHTML = html;
 }
 
 
-/* 3. DERIVED DATA Numbers worked out from the data, never typed by hand.*/
-
-function getHeroStats() {
-    return [
-        { number: formatCount(projects.length), label: "Projects" },
-        { number: formatCount(getUniqueCategories(skills).length), label: "Skill groups" },
-        { number: "∞", label: "Things I enjoy" }
-    ];
-}
-
-function getProfileStats() {
-    return [
-        { number: "01", label: "Major" },
-        { number: formatCount(projects.length), label: "Projects" },
-        { number: "∞", label: "Interests" }
-    ];
-}
-
-
-/* TEMPLATE FUNCTIONS Each one takes data and returns a string of HTML. They never touch the page. */
+/* TEMPLATES */
 
 function createSectionHeading(content) {
-    const accentClass = content.accentClass ? ` ${content.accentClass}` : "";
-    const endText = content.endText ? ` ${escapeHtml(content.endText)}` : "";
+    const accentClass = content.accentClass
+        ? ` ${content.accentClass}`
+        : "";
 
-    const titleBlock = `
+    const endText = content.endText
+        ? ` ${escapeHtml(content.endText)}`
+        : "";
+
+    const title = `
         <span class="section-label">${escapeHtml(content.label)}</span>
         <h2 class="section-title">
             ${escapeHtml(content.plainText)}
-            <span class="title-accent${accentClass}">${escapeHtml(content.accentText)}</span>${endText}
+            <span class="title-accent${accentClass}">
+                ${escapeHtml(content.accentText)}
+            </span>${endText}
         </h2>
     `;
 
     if (content.layout === "centered") {
-        return `${titleBlock}<p class="section-subtitle">${escapeHtml(content.text)}</p>`;
+        return `
+            ${title}
+            <p class="section-subtitle">${escapeHtml(content.text)}</p>
+        `;
     }
 
-    return `<div>${titleBlock}</div><p class="section-intro">${escapeHtml(content.text)}</p>`;
+    return `
+        <div>${title}</div>
+        <p class="section-intro">${escapeHtml(content.text)}</p>
+    `;
 }
 
 function createNavLink(link) {
-    return `<li><a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a></li>`;
+    return `
+        <li>
+            <a href="${escapeHtml(link.href)}">
+                ${escapeHtml(link.label)}
+            </a>
+        </li>
+    `;
 }
 
 function createHeroButton(button) {
-    return `<a class="btn ${escapeHtml(button.style)}" href="${escapeHtml(button.href)}">${escapeHtml(button.text)}</a>`;
+    return `
+        <a class="btn ${escapeHtml(button.style)}"
+           href="${escapeHtml(button.href)}">
+            ${escapeHtml(button.text)}
+        </a>
+    `;
 }
 
 function createStat(stat) {
@@ -253,15 +288,22 @@ function createStat(stat) {
     `;
 }
 
-function createFilterButton(label, filter, isActive) {
-    const activeClass = isActive ? " active" : "";
+function createFilterButton(label, filter, active) {
+    const activeClass = active ? " active" : "";
 
-    return `<button class="filter-btn${activeClass}" data-filter="${escapeHtml(filter)}">${escapeHtml(label)}</button>`;
+    return `
+        <button type="button"
+                class="filter-btn${activeClass}"
+                data-filter="${escapeHtml(filter)}">
+            ${escapeHtml(label)}
+        </button>
+    `;
 }
 
 function createSkillCard(skill) {
     return `
-        <div class="card skill-card" data-category="${escapeHtml(skill.category)}">
+        <div class="card skill-card"
+             data-category="${escapeHtml(skill.category)}">
             <span class="skill-icon">${escapeHtml(skill.icon)}</span>
             <h3>${escapeHtml(skill.name)}</h3>
         </div>
@@ -270,29 +312,44 @@ function createSkillCard(skill) {
 
 function createProjectCard(project) {
     const featuredClass = project.featured ? " project-featured" : "";
-    const imageText = project.featured ? "Featured project image" : "Project image";
-    const featuredBadge = project.featured ? `<span class="project-tag">Featured</span>` : "";
 
-    const details = project.details
-        ? `<dl class="project-details">
-               ${project.details.map((detail) => `
-                   <dt>${escapeHtml(detail.term)}</dt>
-                   <dd>${escapeHtml(detail.text)}</dd>
-               `).join("")}
-           </dl>`
+    const featuredBadge = project.featured
+        ? `<span class="project-tag">Featured</span>`
         : "";
 
-    const tags = project.tags
-        .map((tag) => `<span class="project-tag">${escapeHtml(tag)}</span>`)
-        .join("");
+    const details = project.details
+        ? `
+            <dl class="project-details">
+                ${project.details.map((detail) => `
+                    <dt>${escapeHtml(detail.term)}</dt>
+                    <dd>${escapeHtml(detail.text)}</dd>
+                `).join("")}
+            </dl>
+        `
+        : "";
+
+    const tags = project.tags.map((tag) => `
+        <span class="project-tag">${escapeHtml(tag)}</span>
+    `).join("");
 
     const codeLink = project.codeUrl
-        ? `<div class="project-links"><a href="${escapeHtml(project.codeUrl)}">View code →</a></div>`
+        ? `
+            <div class="project-links">
+                <a href="${escapeHtml(project.codeUrl)}">
+                    View code →
+                </a>
+            </div>
+        `
         : "";
 
     return `
-        <article class="card project-card${featuredClass}" data-category="${escapeHtml(project.category)}">
-            <div class="project-image">${imageText}</div>
+        <article class="card project-card${featuredClass}"
+                 data-category="${escapeHtml(project.category)}">
+
+            <div class="project-image">
+                ${project.featured ? "Featured project image" : "Project image"}
+            </div>
+
             <div class="project-info">
                 ${featuredBadge}
                 <h3>${escapeHtml(project.title)}</h3>
@@ -309,10 +366,12 @@ function createExperienceRow(experience) {
     return `
         <div class="experience-row">
             <span class="experience-date">${escapeHtml(experience.date)}</span>
+
             <div>
                 <h3>${escapeHtml(experience.title)}</h3>
                 <p>${escapeHtml(experience.description)}</p>
             </div>
+
             <span class="experience-tag">${escapeHtml(experience.tag)}</span>
         </div>
     `;
@@ -327,34 +386,52 @@ function createFunTile(tile) {
     `;
 }
 
-function createTabButton(tab, isActive) {
-    const activeClass = isActive ? " active" : "";
+function createTabButton(tab, active) {
+    const activeClass = active ? " active" : "";
 
-    return `<button class="tab-btn${activeClass}" data-tab="${escapeHtml(tab.id)}">${escapeHtml(tab.label)}</button>`;
+    return `
+        <button type="button"
+                class="tab-btn${activeClass}"
+                data-tab="${escapeHtml(tab.id)}"
+                aria-selected="${active}">
+            ${escapeHtml(tab.label)}
+        </button>
+    `;
 }
 
-function createTabPanel(tab, isActive) {
-    const activeClass = isActive ? " active" : "";
+function createTabPanel(tab, active) {
+    const activeClass = active ? " active" : "";
 
-    return `<div class="tab-panel${activeClass}" id="tab-${escapeHtml(tab.id)}"><p>${escapeHtml(tab.text)}</p></div>`;
+    return `
+        <div class="tab-panel${activeClass}"
+             id="tab-${escapeHtml(tab.id)}">
+            <p>${escapeHtml(tab.text)}</p>
+        </div>
+    `;
 }
 
 function createSocialLink(social) {
-    const target = social.newTab ? ` target="_blank" rel="noopener"` : "";
+    const newTab = social.newTab
+        ? ` target="_blank" rel="noopener noreferrer"`
+        : "";
 
-    return `<a href="${escapeHtml(social.url)}" title="${escapeHtml(social.title)}"${target}>${escapeHtml(social.label)}</a>`;
+    return `
+        <a href="${escapeHtml(social.url)}"
+           title="${escapeHtml(social.title)}"${newTab}>
+            ${escapeHtml(social.label)}
+        </a>
+    `;
 }
 
-function createContactItem(item) {
-    return `<p>${escapeHtml(item.label)}<br><strong>${escapeHtml(item.value)}</strong></p>`;
-}
 
-
-/* RENDER FUNCTIONS Each one builds HTML from data and puts it on the page. */
+/* RENDER FUNCTIONS */
 
 function renderSectionHeadings() {
     Object.values(sectionContent).forEach((content) => {
-        renderInto(content.containerId, createSectionHeading(content));
+        renderInto(
+            content.containerId,
+            createSectionHeading(content)
+        );
     });
 }
 
@@ -366,60 +443,140 @@ function renderNavigation() {
 }
 
 function renderHero() {
-    renderInto("hero-buttons", heroButtons.map(createHeroButton).join(""));
-    renderInto("hero-stats", getHeroStats().map(createStat).join(""));
+    renderInto(
+        "hero-buttons",
+        heroButtons.map(createHeroButton).join("")
+    );
+
+    const heroStats = [
+        { number: formatCount(projects.length), label: "Projects" },
+        { number: formatCount(getUniqueCategories(skills).length), label: "Skill groups" },
+        { number: "∞", label: "Things I enjoy" }
+    ];
+
+    renderInto(
+        "hero-stats",
+        heroStats.map(createStat).join("")
+    );
 }
 
 function renderProfile() {
-    renderInto("profile-stats", getProfileStats().map(createStat).join(""));
+    const profileStats = [
+        { number: "01", label: "Major" },
+        { number: formatCount(projects.length), label: "Projects" },
+        { number: "∞", label: "Interests" }
+    ];
 
-    renderInto("tabs", profileTabs.map((tab, index) => createTabButton(tab, index === 0)).join(""));
-    renderInto("tab-panels", profileTabs.map((tab, index) => createTabPanel(tab, index === 0)).join(""));
+    renderInto(
+        "profile-stats",
+        profileStats.map(createStat).join("")
+    );
+
+    renderInto(
+        "tabs",
+        profileTabs.map((tab, index) =>
+            createTabButton(tab, index === 0)
+        ).join("")
+    );
+
+    renderInto(
+        "tab-panels",
+        profileTabs.map((tab, index) =>
+            createTabPanel(tab, index === 0)
+        ).join("")
+    );
 }
 
 function renderFilters() {
     filterGroups.forEach((group) => {
         const categoryButtons = getUniqueCategories(group.items)
-            .map((category) => createFilterButton(capitalize(category), category, false))
+            .map((category) =>
+                createFilterButton(
+                    capitalize(category),
+                    category,
+                    false
+                )
+            )
             .join("");
 
-        renderInto(group.containerId, createFilterButton(group.allLabel, "all", true) + categoryButtons);
+        const allButton = createFilterButton(
+            group.allLabel,
+            "all",
+            true
+        );
+
+        renderInto(
+            group.containerId,
+            allButton + categoryButtons
+        );
     });
 }
 
 function renderSkills() {
-    renderInto("skills-grid", skills.map(createSkillCard).join(""));
+    renderInto(
+        "skills-grid",
+        skills.map(createSkillCard).join("")
+    );
 }
 
 function renderProjects() {
-    renderInto("projects-grid", projects.map(createProjectCard).join(""));
+    renderInto(
+        "projects-grid",
+        projects.map(createProjectCard).join("")
+    );
 }
 
 function renderExperience() {
-    renderInto("experience-list", experiences.map(createExperienceRow).join(""));
+    renderInto(
+        "experience-list",
+        experiences.map(createExperienceRow).join("")
+    );
 }
 
 function renderFun() {
-    renderInto("fun-grid", funTiles.map(createFunTile).join(""));
+    renderInto(
+        "fun-grid",
+        funTiles.map(createFunTile).join("")
+    );
 }
 
 function renderFooter() {
-    renderInto("footer-socials", socialLinks.map(createSocialLink).join(""));
-    renderInto("footer-contact", contactItems.map(createContactItem).join(""));
+    renderInto(
+        "footer-socials",
+        socialLinks.map(createSocialLink).join("")
+    );
+
+    renderInto(
+        "footer-contact",
+        contactItems.map((item) => `
+            <p>
+                ${escapeHtml(item.label)}<br>
+                <strong>${escapeHtml(item.value)}</strong>
+            </p>
+        `).join("")
+    );
 
     renderInto(
         "footer-education",
-        `<p>${escapeHtml(education.text)}<br><strong>Currently learning:</strong> ${escapeHtml(education.learning)}</p>`
+        `
+            <p>
+                ${escapeHtml(education.text)}<br>
+                <strong>Currently learning:</strong>
+                ${escapeHtml(education.learning)}
+            </p>
+        `
     );
 
     renderInto(
         "footer-copyright",
-        `&copy; ${new Date().getFullYear()} ${escapeHtml(siteInfo.name)}. All rights reserved.`
+        `&copy; ${new Date().getFullYear()}
+        ${escapeHtml(siteInfo.name)}.
+        All rights reserved.`
     );
 }
 
 
-/* BEHAVIOR Event listeners. Each one is attached to the container (event delegation), so it works on buttons JavaScript built. */
+/* INTERACTIONS */
 
 function setupFilters() {
     document.querySelectorAll(".filters").forEach((filterBar) => {
@@ -431,15 +588,28 @@ function setupFilters() {
             }
 
             filterBar.querySelectorAll(".filter-btn").forEach((otherButton) => {
-                otherButton.classList.toggle("active", otherButton === button);
+                otherButton.classList.toggle(
+                    "active",
+                    otherButton === button
+                );
             });
 
-            const grid = document.getElementById(`${filterBar.dataset.group}-grid`);
-            const filter = button.dataset.filter;
+            const grid = document.getElementById(
+                `${filterBar.dataset.group}-grid`
+            );
+
+            if (!grid) {
+                return;
+            }
+
+            const selectedFilter = button.dataset.filter;
 
             grid.querySelectorAll("[data-category]").forEach((card) => {
-                const shouldShow = filter === "all" || card.dataset.category === filter;
-                card.classList.toggle("hidden", !shouldShow);
+                const showCard =
+                    selectedFilter === "all" ||
+                    card.dataset.category === selectedFilter;
+
+                card.classList.toggle("hidden", !showCard);
             });
         });
     });
@@ -453,24 +623,113 @@ function setupTabs() {
     }
 
     tabs.addEventListener("click", (event) => {
-        const button = event.target.closest(".tab-btn");
+        const selectedTab = event.target.closest(".tab-btn");
 
-        if (!button) {
+        if (!selectedTab) {
             return;
         }
 
-        tabs.querySelectorAll(".tab-btn").forEach((otherButton) => {
-            otherButton.classList.toggle("active", otherButton === button);
+        tabs.querySelectorAll(".tab-btn").forEach((tab) => {
+            const active = tab === selectedTab;
+
+            tab.classList.toggle("active", active);
+            tab.setAttribute("aria-selected", active);
         });
 
         document.querySelectorAll(".tab-panel").forEach((panel) => {
-            panel.classList.toggle("active", panel.id === `tab-${button.dataset.tab}`);
+            panel.classList.toggle(
+                "active",
+                panel.id === `tab-${selectedTab.dataset.tab}`
+            );
         });
     });
 }
 
+function setupSmoothScrolling() {
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            const target = document.querySelector(
+                link.getAttribute("href")
+            );
 
-/* INIT The whole page's startup order in one place.*/
+            if (!target) {
+                return;
+            }
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth"
+            });
+        });
+    });
+}
+
+function setupActiveNavigation() {
+    const links = document.querySelectorAll(".nav-bar a");
+    const sections = document.querySelectorAll("main section, footer");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            const visible = entries.find(
+                (entry) => entry.isIntersecting
+            );
+
+            if (!visible) {
+                return;
+            }
+
+            links.forEach((link) => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") ===
+                    `#${visible.target.id}`
+                );
+            });
+        },
+        {
+            rootMargin: "-40% 0px -50% 0px"
+        }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+}
+
+function setupBackToTop() {
+    const button = document.querySelector(".back-to-top");
+
+    if (!button) {
+        return;
+    }
+
+    window.addEventListener("scroll", () => {
+        button.classList.toggle(
+            "visible",
+            window.scrollY > 500
+        );
+    });
+}
+
+
+function setupFunFacts() {
+    const button = document.getElementById("fun-fact-button");
+    const output = document.getElementById("fun-fact");
+
+    if (!button || !output) {
+        return;
+    }
+
+    button.addEventListener("click", () => {
+        const randomIndex = Math.floor(
+            Math.random() * funFacts.length
+        );
+
+        output.textContent = funFacts[randomIndex];
+    });
+}
+
+
+/* INITIALIZE */
 
 function init() {
     renderSectionHeadings();
@@ -483,9 +742,12 @@ function init() {
     renderExperience();
     renderFun();
     renderFooter();
-
     setupFilters();
     setupTabs();
+    setupSmoothScrolling();
+    setupActiveNavigation();
+    setupBackToTop();
+    setupFunFacts();
 }
 
 init();

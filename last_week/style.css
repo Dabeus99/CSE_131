@@ -1,0 +1,747 @@
+/* 1. RESET & VARIABLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --forest-green: #2F5D43;
+    --dark-green: #243B2D;
+    --warm-tan: #F1ECDF;
+    --soft-cream: #FBF9F2;
+    --muted-text: #6C6B59;
+    --tan-border: #D7CCB5;
+    --soft-sage: #DCE7D8;
+    --muddy-brown: #927052;
+    --burnt-orange: #B85C38;
+}
+
+/* 2. BASE */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--warm-tan);
+    color: var(--dark-green);
+}
+
+h1, h2, h3, h4 {
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    color: var(--forest-green);
+}
+
+a {
+    text-decoration: none;
+    color: var(--forest-green);
+    text-transform: uppercase;
+}
+
+header {
+    padding: 1rem 1.5rem;
+}
+
+main {
+    padding: 0 1.5rem;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--forest-green);
+    border-radius: 25%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 3. NAV BAR (fixed pill at the bottom) */
+.nav-bar {
+    position: fixed;
+    bottom: 1rem;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.25rem 0.5rem;
+    background-color: var(--soft-cream);
+    border: 1px solid var(--dark-green);
+    border-radius: 999px;
+    box-shadow: 0 2px 8px #0003;
+    overflow-x: auto;
+    scrollbar-width: none;
+    z-index: 10;
+}
+
+.nav-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-bar ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+}
+
+.nav-bar a {
+    display: block;
+    padding: 0.6rem clamp(0.4rem, 1.5vw, 0.9rem);
+    font-size: clamp(0.65rem, 2vw, 0.8rem);
+    text-transform: none;
+    white-space: nowrap;
+}
+
+/* 4. BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    text-transform: none;
+}
+
+.btn-primary {
+    background-color: var(--forest-green);
+    color: var(--soft-cream);
+}
+
+.btn-outline {
+    border: 1px solid var(--forest-green);
+    color: var(--forest-green);
+}
+
+.btn-light {
+    border: 1px solid var(--soft-cream);
+    color: var(--soft-cream);
+}
+
+/* 5. ABOUT (hero) */
+#about {
+    padding: 2rem;
+    border: 1px solid var(--dark-green);
+    border-radius: 25px;
+    background-color: var(--soft-cream);
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--dark-green);
+}
+
+.hero-text {
+    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forest-green);
+}
+
+.about h1 {
+    margin-bottom: 1rem;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    line-height: 0.95;
+    color: var(--dark-green);
+}
+
+.about h1 span {
+    display: block;
+    color: var(--muddy-brown);
+}
+
+.hero-copy {
+    line-height: 1.6;
+    color: var(--muted-text);
+}
+
+.hero-button {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+/* egg-shaped photo with offset shadow */
+.photo-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    justify-self: center;
+}
+
+.photo-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(14px, 14px);
+    background-color: var(--soft-sage);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.photo-wrap-small {
+    max-width: 220px;
+}
+
+.hero-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border: 4px solid var(--forest-green);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+/* 6. QUICK PROFILE & STATS */
+.quick-profile {
+    padding-top: 2rem;
+}
+
+.quick-profile h2 {
+    margin-bottom: 1rem;
+    color: var(--dark-green);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.stat {
+    padding: 1rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 1.25rem;
+    background-color: var(--soft-cream);
+    text-align: left;
+}
+
+.stat strong {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: var(--muddy-brown);
+}
+
+.stat span {
+    font-size: 0.8rem;
+    color: var(--muted-text);
+}
+
+/* 7. SHARED SECTION PIECES */
+.section {
+    padding: 2.5rem 0;
+}
+
+.section-boxed {
+    margin: 2rem 0;
+    padding: 2rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 28px;
+    background-color: var(--soft-cream);
+}
+
+.section-centered {
+    text-align: center;
+}
+
+.section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 999px;
+    background-color: var(--soft-sage);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dark-green);
+}
+
+.section-title {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--dark-green);
+}
+
+.title-accent {
+    color: var(--forest-green);
+}
+
+.title-accent-brown {
+    color: var(--muddy-brown);
+}
+
+.section-subtitle {
+    margin: 0.5rem 0 1.25rem;
+    color: var(--muted-text);
+}
+
+.section-intro {
+    max-width: 340px;
+    color: var(--muted-text);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.filters-centered {
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 999px;
+    background-color: var(--soft-cream);
+    color: var(--muted-text);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background-color: var(--forest-green);
+    border-color: var(--forest-green);
+    color: var(--soft-cream);
+}
+
+.card {
+    padding: 1rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 1.25rem;
+    background-color: var(--soft-cream);
+}
+
+/* 8. GETTING TO KNOW (tabs) */
+#get-to-know {
+    border-left: 8px solid var(--burnt-orange);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: center;
+    text-align: left;
+}
+
+.tabs {
+    display: flex;
+    margin: 1.25rem 0 1rem;
+    border-bottom: 1px solid var(--tan-border);
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 0.8rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    font-weight: bold;
+    color: var(--muted-text);
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    border-bottom-color: var(--forest-green);
+    color: var(--forest-green);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* 9. SKILLS */
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1rem;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.skill-card h3 {
+    font-size: 1rem;
+    color: var(--dark-green);
+}
+
+.skill-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--soft-sage);
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--forest-green);
+}
+
+/* 10. PROJECTS */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    align-items: start;
+    text-align: left;
+}
+
+.project-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.project-featured {
+    grid-column: span 2;
+    box-shadow: 8px 8px 0 #B85C3840;
+}
+
+.project-image {
+    display: grid;
+    place-items: center;
+    height: 110px;
+    background: linear-gradient(135deg, var(--soft-sage), var(--tan-border));
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--forest-green);
+}
+
+.project-info {
+    padding: 1rem;
+}
+
+.project-info p {
+    font-size: 0.85rem;
+    color: var(--muted-text);
+}
+
+.project-tag {
+    display: inline-block;
+    margin: 0.25rem 0;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--soft-sage);
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: var(--dark-green);
+}
+
+.project-details dt {
+    margin-top: 0.5rem;
+    font-weight: bold;
+    color: var(--muted-text);
+}
+
+.project-details dd {
+    font-size: 0.75rem;
+    color: var(--muted-text);
+}
+
+.project-links {
+    margin-top: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.project-links a {
+    text-transform: none;
+}
+
+/* orange divider with round arrow */
+.divider-line {
+    position: relative;
+    height: 3px;
+    margin: 2rem 0;
+    border-radius: 3px;
+    background-color: var(--burnt-orange);
+}
+
+.divider-arrow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--dark-green);
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+/* 11. EXPERIENCE */
+.experience-row {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--tan-border);
+}
+
+.experience-row h3 {
+    color: var(--dark-green);
+}
+
+.experience-row p {
+    max-width: 480px;
+    font-size: 0.85rem;
+    color: var(--muted-text);
+}
+
+.experience-date {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    color: var(--muddy-brown);
+}
+
+.experience-tag {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--dark-green);
+}
+
+/* 12. FUN */
+.fun-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-auto-rows: 110px;
+    gap: 1rem;
+}
+
+.fun-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1rem;
+    border-radius: 1rem;
+    color: #fff;
+}
+
+.fun-tile h3 {
+    color: #fff;
+}
+
+.fun-tile p {
+    font-size: 0.75rem;
+    color: #ffffffd9;
+}
+
+.fun-hobbies {
+    grid-row: span 2;
+    background: linear-gradient(135deg, var(--forest-green), var(--muted-text));
+}
+
+.fun-favorites {
+    background: linear-gradient(135deg, var(--muddy-brown), #7A5C42);
+}
+
+.fun-places {
+    background: linear-gradient(135deg, #4F7A62, var(--forest-green));
+}
+
+.fun-random {
+    background: linear-gradient(135deg, var(--muddy-brown), var(--muted-text));
+}
+
+/* 13. FOOTER */
+footer {
+    margin: 2rem 1.5rem 6rem;
+    padding: 1.5rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 28px;
+    background-color: var(--soft-cream);
+}
+
+.footer-banner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1rem;
+    background-color: var(--forest-green);
+    color: var(--soft-cream);
+}
+
+.footer-banner h2 {
+    font-size: 1.4rem;
+    color: var(--soft-cream);
+}
+
+.footer-banner p {
+    font-size: 0.8rem;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+    gap: 2rem;
+    padding: 1.5rem 0;
+}
+
+.footer-columns h4 {
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dark-green);
+}
+
+.footer-columns ul {
+    list-style: none;
+}
+
+.footer-columns li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-columns p {
+    margin-bottom: 0.75rem;
+}
+
+.footer-columns p,
+.footer-columns a {
+    font-size: 0.8rem;
+    color: var(--muted-text);
+    text-transform: none;
+}
+
+.footer-brand {
+    margin-bottom: 0.5rem;
+    font-size: 1.4rem;
+    color: var(--dark-green);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.footer-socials a {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--soft-sage);
+    font-weight: bold;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tan-border);
+    font-size: 0.8rem;
+    color: var(--muted-text);
+}
+
+.back-to-top {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--forest-green);
+    color: var(--soft-cream);
+}
+
+/* 14. RESPONSIVE (always last) */
+@media (max-width: 800px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-featured {
+        grid-column: auto;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .experience-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+    }
+
+    .footer-columns,
+    .fun-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fun-hobbies {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .about {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .photo-wrap {
+        max-width: 220px;
+        margin: 0 auto;
+        order: -1;
+    }
+
+    .hero-button {
+        justify-content: center;
+    }
+
+    .stats,
+    .footer-columns,
+    .fun-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fun-hobbies {
+        grid-column: auto;
+    }
+}

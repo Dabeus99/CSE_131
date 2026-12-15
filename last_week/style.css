@@ -5,6 +5,18 @@
     box-sizing: border-box;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 :root {
     --forest-green: #2F5D43;
     --dark-green: #243B2D;
@@ -73,7 +85,7 @@ main {
 .icon {
     width: 40px;
     height: 40px;
-    border: 1px solid var(--forest-green);
+    border: 1px solid var(--tan-border);
     border-radius: 25%;
 }
 
@@ -146,18 +158,29 @@ main {
 /* 5. ABOUT (hero) */
 #about {
     padding: 2rem;
-    border: 1px solid var(--dark-green);
+    border: 1px solid var(--tan-border);
     border-radius: 25px;
     background-color: var(--soft-cream);
 }
 
 .about {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
     gap: 2.5rem;
     align-items: center;
     padding-bottom: 2rem;
-    border-bottom: 1px solid var(--dark-green);
+    border-bottom: 1px solid var(--tan-border);
+}
+
+/* Keep the introduction on the left and the portrait on the right. */
+.about .photo-wrap {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.about .text {
+    grid-column: 1;
+    grid-row: 1;
 }
 
 .hero-text {
@@ -199,7 +222,7 @@ main {
 /* egg-shaped photo */
 .photo-wrap {
     position: relative;
-    width: 100%;
+    width: min(100%, 320px);
     max-width: 320px;
     justify-self: center;
 }
@@ -219,13 +242,16 @@ main {
 
 .hero-image {
     position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     object-position: top;
     border: 4px solid var(--forest-green);
     border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    overflow: hidden;
 }
 
 /* PROFILE & STATS */
@@ -354,7 +380,7 @@ main {
 
 .filter-btn.active {
     background-color: var(--forest-green);
-    border-color: var(--forest-green);
+    border-color: var(--dark-green);
     color: var(--soft-cream);
 }
 
@@ -372,10 +398,23 @@ main {
 
 .profile-grid {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
     gap: 2rem;
     align-items: center;
     text-align: left;
+}
+
+.profile-grid .photo-wrap {
+    width: 220px;
+    max-width: 220px;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.profile-content {
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
 }
 
 .tabs {
@@ -461,12 +500,22 @@ main {
     display: grid;
     place-items: center;
     height: 110px;
+    overflow: hidden;
     background: linear-gradient(135deg, var(--soft-sage), var(--tan-border));
     font-family: "Playfair Display", Georgia, serif;
     font-style: italic;
     font-size: 0.9rem;
     text-transform: uppercase;
     color: var(--forest-green);
+}
+
+.project-card-image {
+    display: block;
+    width: 100%;
+    height: 110px;
+    padding: 0;
+    object-fit: cover;
+    object-position: center;
 }
 
 .project-info {
@@ -487,6 +536,18 @@ main {
     font-size: 0.7rem;
     font-weight: bold;
     color: var(--dark-green);
+}
+
+.project-status {
+    display: inline-block;
+    margin: 0.25rem 0;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--tan-border);
+    border-radius: 999px;
+    background-color: var(--warm-tan);
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: var(--muddy-brown);
 }
 
 .project-details dt {
@@ -510,11 +571,16 @@ main {
     text-transform: none;
 }
 
+.project-page-link {
+    margin-top: 1.5rem;
+    text-transform: none;
+}
+
 /* orange divider with arrow */
 .divider-line {
     position: relative;
-    height: 3px;
-    margin: 2rem 0;
+    height: 2px;
+    margin: 3rem 0;
     border-radius: 3px;
     background-color: var(--burnt-orange);
 }
@@ -526,33 +592,12 @@ main {
     transform: translate(-50%, -50%);
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
-    border: 1px solid var(--dark-green);
-    border-radius: 50%;
-    background-color: #fff;
-}.divider-line {
-    position: relative;
-    height: 2px;
-    margin: 3rem 0;
-    background-color: var(--burnt-orange);
-}
-
-.divider-arrow {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: grid;
-    place-items: center;
     width: 42px;
     height: 42px;
-    transform: translate(-50%, -50%);
-
     border: 1px solid var(--dark-green);
     border-radius: 50%;
     background-color: var(--soft-cream);
     color: var(--forest-green);
-
     font-size: 1.25rem;
     text-decoration: none;
     box-shadow: 0 4px 10px rgba(36, 59, 45, 0.18);
@@ -633,63 +678,6 @@ main {
 
 .fun-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    grid-auto-rows: 110px;
-    gap: 1rem;
-}
-
-.fun-tile {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 1rem;
-    border-radius: 1rem;
-    color: #fff;
-}
-
-.fun-tile h3 {
-    color: #fff;
-}
-
-.fun-tile p {
-    font-size: 0.75rem;
-    color: #ffffffd9;
-}
-
-.fun-hobbies {
-    grid-row: span 2;
-    background: linear-gradient(135deg, var(--forest-green), var(--muted-text));
-}
-
-.fun-favorites {
-    background: linear-gradient(135deg, var(--muddy-brown), #7A5C42);
-}
-
-.fun-places {
-    background: linear-gradient(135deg, #4F7A62, var(--forest-green));
-}
-
-.fun-random {
-    background: linear-gradient(135deg, var(--muddy-brown), var(--muted-text));
-}
-
-.fun-tile {
-    position: relative;
-    overflow: hidden;
-    min-height: 220px;
-    border-radius: 1.25rem;
-}
-
-.fun-tile img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 220px;
-    object-fit: cover;
-}
-
-.fun-grid {
-    display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     grid-template-rows: 220px 220px;
     gap: 1rem;
@@ -697,7 +685,7 @@ main {
 
 .fun-tile {
     position: relative;
-    min-height: 220px;
+    height: 220px;
     overflow: hidden;
     border: 1px solid var(--tan-border);
     border-radius: 1.25rem;
@@ -713,8 +701,13 @@ main {
     transition: transform 0.4s ease;
 }
 
+.fun-tile:first-child {
+    grid-row: span 2;
+    height: 460px;
+}
+
 .fun-tile:hover img {
-    transform: scale(1.04);
+    transform: scale(1.08);
 }
 
 .fun-tile-content {
@@ -737,11 +730,6 @@ main {
 
 .fun-tile-content p {
     color: var(--soft-cream);
-}
-
-/* family image */
-.fun-family {
-    grid-row: span 2;
 }
 
 /* Adjust the crop for portrait photos */
@@ -779,12 +767,15 @@ footer {
 }
 
 .footer-banner h2 {
+    margin-bottom: 0.35rem;
     font-size: 1.4rem;
+    line-height: 1.15;
     color: var(--soft-cream);
 }
 
 .footer-banner p {
     font-size: 0.8rem;
+    line-height: 1.5;
 }
 
 .footer-columns {
@@ -807,16 +798,19 @@ footer {
 }
 
 .footer-columns li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.65rem;
+    line-height: 1.4;
 }
 
 .footer-columns p {
     margin-bottom: 0.75rem;
+    line-height: 1.5;
 }
 
 .footer-columns p,
 .footer-columns a {
     font-size: 0.8rem;
+    line-height: 1.5;
     color: var(--muted-text);
     text-transform: none;
 }
@@ -878,6 +872,12 @@ footer {
         justify-items: center;
     }
 
+    .profile-grid .photo-wrap,
+    .profile-content {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
     .experience-row {
         grid-template-columns: 1fr;
         gap: 0.25rem;
@@ -898,6 +898,16 @@ footer {
     .about {
         grid-template-columns: 1fr;
         text-align: center;
+    }
+
+    .about .photo-wrap {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .about .text {
+        grid-column: 1;
+        grid-row: 2;
     }
 
     .photo-wrap {

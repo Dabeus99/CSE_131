@@ -1,186 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Portfolio Wireframes</title>
-
+  <meta charset="utf-8">
+  <title>Dallin Beus WDD 131 Final Project Site Plan</title>
   <style>
-    body {
-      margin: 0;
-      padding: 2rem;
-      font-family: Arial, sans-serif;
-      background: #f4f4f4;
-      color: #111;
-    }
-
-    h1,
-    h2 {
-      text-align: center;
-    }
-
-    .wireframe-gallery {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .wireframe-gallery img {
-      display: block;
-      width: 100%;
-      max-width: 1000px;
-      height: auto;
-      margin: 1.5rem auto;
-      border: 2px solid #111;
-      background: white;
-    }
+    @page { size: Letter; margin: 0.7in; }
+    body { font-family: Arial, sans-serif; color: #243B2D; line-height: 1.35; margin: 0; }
+    h1 { color: #2F5D43; font-size: 25pt; margin: 0 0 5pt; }
+    h2 { color: #2F5D43; font-size: 17pt; margin: 18pt 0 6pt; border-bottom: 1px solid #D7CCB5; padding-bottom: 3pt; }
+    h3 { color: #927052; font-size: 13pt; margin: 12pt 0 4pt; }
+    p { margin: 0 0 7pt; }
+    ul, ol { margin-top: 4pt; margin-bottom: 8pt; }
+    li { margin-bottom: 4pt; }
+    .subtitle { color: #6C6B59; font-size: 12pt; margin-bottom: 16pt; }
+    .callout { background: #F1ECDF; border-left: 5px solid #B85C38; padding: 9pt 12pt; margin: 9pt 0; }
+    .grid { display: flex; gap: 14pt; align-items: flex-start; }
+    .grid > div { flex: 1; }
+    figure { margin: 8pt 0 12pt; text-align: center; }
+    figure img { max-width: 100%; max-height: 2.1in; object-fit: contain; }
+    figcaption { color: #6C6B59; font-size: 9pt; margin-top: 3pt; }
+    .wireframe { page-break-before: always; }
+    .wireframe img { width: 100%; max-height: 8.5in; object-fit: contain; }
+    .small { font-size: 9pt; color: #6C6B59; }
+    code { font-family: Consolas, monospace; color: #927052; }
+    .footer { color: #6C6B59; font-size: 9pt; margin-top: 18pt; border-top: 1px solid #D7CCB5; padding-top: 5pt; }
   </style>
 </head>
-
 <body>
-  <main class="wireframe-gallery">
-    <h1>Portfolio Wireframes</h1>
+  <h1>Dallin Beus Personal Portfolio</h1>
+  <p class="subtitle">WDD 131 Final Project Site Plan</p>
+  <div class="callout"><strong>Project format:</strong> I am making one responsive portfolio home page and one child page that goes into more detail about my projects.</div>
 
-    <h2>Desktop Wireframes</h2>
+  <h2>1. Purpose and Audience</h2>
+  <p>The purpose of my website is to introduce me as a Computer Science major who is looking for research opportunities and preparing for a doctorate program. I want the site to show what I can do through my programming, math, research projects, leadership experience, and the things that have shaped me.</p>
+  <p>The people I am mainly making this for are possible research mentors, employers, professors, graduate programs, and people who may want to work with me. I want them to quickly understand who I am, what I am learning, what I have built, what I am researching, and how to contact me.</p>
 
-    <img src="full_web.png" alt="Desktop portfolio wireframe">
-    <img src="full_web_2.png" alt="Desktop portfolio wireframe">
-    <img src="full_web_3.png" alt="Desktop portfolio wireframe">
-    <img src="full_web_4.png" alt="Desktop portfolio wireframe">
-    <img src="full_web_5.png" alt="Desktop portfolio wireframe">
+  <h2>2. Content Organization and Page Structure</h2>
+  <ol>
+    <li><strong>Home page:</strong> This page introduces me, shows my background, skills, selected projects, experience, fun side, and contact information.</li>
+    <li><strong>Projects child page:</strong> This page explains my Watermark Builder, Photo to Google Business, and The Advancement of the Perceptron projects in more detail.</li>
+    <li><strong>Navigation:</strong> The links go to About, Skills, Projects, Experience, Fun, and Contact. The Projects link also takes the visitor to the child page so it is not hidden.</li>
+  </ol>
 
-    <h2>Mobile Wireframes</h2>
+  <h2>3. Visual Identity, Logo, Images, and Favicon</h2>
+  <p>I am using a warm cream background with forest green text, muted brown accents, soft sage panels, and rounded containers. I use my DB logo in the header. I am also using that logo as the favicon so the browser tab matches the rest of the site.</p>
+  <div class="grid">
+    <figure><img src="site-plan-assets/images/logo.png" alt="DB logo used as the site logo and favicon"><figcaption>Logo and favicon: <code>logo.png</code></figcaption></figure>
+    <figure><img src="site-plan-assets/images/portrait.jpg" alt="Professional portrait of Dallin Beus"><figcaption>Hero portrait: <code>my_image_best.jpg</code></figcaption></figure>
+  </div>
+  <h3>Planned project and supporting images</h3>
+  <div class="grid">
+    <figure><img src="site-plan-assets/images/watermark.png" alt="Watermark Builder code screenshot"><figcaption>Watermark Builder project image</figcaption></figure>
+    <figure><img src="site-plan-assets/images/workflow.png" alt="Workflow from job-site photo to Google Business post"><figcaption>Photo to Google Business workflow</figcaption></figure>
+    <figure><img src="site-plan-assets/images/perceptron.png" alt="Perceptron model diagram"><figcaption>Perceptron research image</figcaption></figure>
+  </div>
+  <p class="small">I am using more personal pictures in the Fun section to show my family, personality, and life outside of school. I will give meaningful images useful alternative text. If an image is only decorative, I will leave its alt text empty so a screen reader does not read unnecessary information.</p>
 
-    <img src="phone_version (1).png" alt="Mobile portfolio wireframe">
-    <img src="phone_version (2).png" alt="Mobile portfolio wireframe">
-    <img src="phone_version (3).png" alt="Mobile portfolio wireframe">
-    <img src="phone_version (4).png" alt="Mobile portfolio wireframe">
-    <img src="phone_version (5).png" alt="Mobile portfolio wireframe">
+  <h3>Color palette</h3>
+  <ul>
+    <li>Forest green: <code>#2F5D43</code></li>
+    <li>Dark green text: <code>#243B2D</code></li>
+    <li>Warm tan background: <code>#F1ECDF</code></li>
+    <li>Soft cream panels: <code>#FBF9F2</code></li>
+    <li>Muted text: <code>#6C6B59</code></li>
+    <li>Tan border: <code>#D7CCB5</code></li>
+    <li>Soft sage: <code>#DCE7D8</code></li>
+    <li>Muddy brown: <code>#927052</code></li>
+    <li>Burnt orange accent: <code>#B85C38</code></li>
+  </ul>
 
+  <h2>4. Description of Dynamic JavaScript Elements</h2>
+  <p>I am using JavaScript to make the page do more than just display static HTML. I keep repeated information in arrays and objects, and then use functions to place that information into the page. This helps me keep the HTML organized and lets me change information in one place instead of rewriting the same HTML over and over.</p>
+  <h3>Navigation and generated content</h3>
+  <p>I store my navigation links, headings, footer links, skills, projects, experiences, fun tiles, social links, and education information as data. My render functions take that data, build the HTML, and put it into the correct containers. This gives me practice using functions, objects, arrays, template literals, and the DOM.</p>
+  <h3>Project and skill filters</h3>
+  <p>The project filters are made from category data. Each button has a value such as <code>all</code>, <code>software</code>, or <code>research</code>. When the visitor clicks one, the event listener reads that value and checks every project. If the value is <code>all</code>, every card is shown. If it is another category, only the matching cards are shown. The function also changes which filter button looks active.</p>
+  <h3>About tabs</h3>
+  <p>The About section has Personal, Professional, and Approach tabs. When a tab is clicked, JavaScript makes that tab active, updates <code>aria-selected</code>, hides the other panels, and shows the panel that belongs to the selected tab. This lets the visitor learn about me without making the page one giant block of text.</p>
+  <h3>Fun fact interaction</h3>
+  <p>The Show Fun Fact button listens for a click. When it is clicked, JavaScript chooses a random fact from my fun-facts array and puts it into the paragraph on the page. The page changes without having to reload.</p>
+  <h3>Other interaction and accessibility behavior</h3>
+  <p>I also use JavaScript for the back-to-top button, smooth section links, and showing which section the visitor is currently viewing. I am keeping the controls usable with a keyboard. The HTML uses semantic elements, visible focus styles, useful alt text, and reduced-motion support.</p>
 
+  <h2>5. Pseudocode and Computational Thinking</h2>
+  <p>This is how I plan to code the main parts of the site in plain language. I included what each function receives, what decision it makes, what it changes, and what it returns or displays.</p>
+  <ol>
+    <li>When the document finishes loading, run my <code>init</code> function.</li>
+    <li>Inside <code>init</code>, find the page containers by their IDs and run each render function in the order I need.</li>
+    <li>For <code>renderNavigation(links)</code>, receive an array of link objects. Turn each object into a list item and link, place the links in the header and footer, and return the finished markup.</li>
+    <li>For <code>renderSectionHeader(label, plainText, accentText)</code>, receive three pieces of text. Build the heading, then place it in the section that needs it.</li>
+    <li>For <code>renderSkills(skills)</code>, receive an array of skill objects. Use an array method to make one card for each skill, then put those cards into the skills grid.</li>
+    <li>For <code>renderProjects(projects)</code>, receive an array of project objects. Make a card with the image, status, title, description, goal, current progress, tags, and link, then put the cards into the project grid.</li>
+    <li>For <code>createFilterButton(label, value)</code>, receive the text and category value. Make a button with <code>type=&quot;button&quot;</code> and a data value, then return the button so it can be placed on the page.</li>
+    <li>When a filter button is clicked, read its category. If it is <code>all</code>, show every card. Otherwise, compare it with each card’s category, show the matching cards, hide the others, and make the clicked button look active.</li>
+    <li>For <code>createTabButton(tab)</code>, receive a tab object. Make an accessible button connected to its panel. When the button is clicked, mark it selected and hide the other panels.</li>
+    <li>When the fun-fact button is clicked, choose a random position in the array, get that fact, and replace the text in the output paragraph. If the array is empty, show a short backup message.</li>
+    <li>For the back-to-top control, listen for scrolling. If the visitor has moved down the page, show the control. When it is clicked, smoothly scroll back to the About section.</li>
+    <li>Use an Intersection Observer to watch the main sections. When a section comes into view, update the matching navigation link so the visitor knows where they are.</li>
+    <li>Test the page on mobile and desktop. Test the keyboard navigation, alt text, filters, tabs, fun-fact button, project links, and the link to the child page.</li>
+  </ol>
 
+  <h2>6. Project Content</h2>
+  <h3>Watermark Builder — Archived prototype</h3>
+  <p>This was a software project for putting a customizable watermark on an uploaded image. The interface accepts an image, watermark text, placement values, font size, and color. The original version connected the browser interface to backend image processing and cloud services. I do not have the backend running anymore, so I will honestly label it as an archived prototype and link to the GitHub repository that still shows how it was organized.</p>
+  <h3>Photo to Google Business — In progress</h3>
+  <p>This is an ongoing project that explores how a job-site photo could be uploaded, described by a local AI model, matched with calendar information, reviewed by a person, and eventually published as a Google Business post. Right now, my simple prototype can receive an image and produce an image with text. My next steps are calendar matching, matching the location and time, connecting the Google Business API, and keeping a quick human review before anything is published.</p>
+  <h3>The Advancement of the Perceptron — Independent research</h3>
+  <p>This is my independent research into what has already been done to explain the inner workings of AI. I am starting by reading research papers and looking at teaching methods that already exist. After that, I want to design a physical model with different levels of abstraction. The goal is for students to unwrap the layers and move from a broad view of an AI system toward what happens inside it.</p>
 
+  <h2>7. Accessibility and Quality Checks</h2>
+  <ul>
+    <li>I will use semantic landmarks such as header, nav, main, section, and footer.</li>
+    <li>I will use one clear h1 and keep the heading levels in the right order.</li>
+    <li>I will give meaningful images descriptive alt text and leave decorative images empty for screen readers.</li>
+    <li>I will use buttons for actions and links for navigation.</li>
+    <li>I will keep keyboard focus visible and make sure the controls can be used without a mouse.</li>
+    <li>I will check the color contrast, line spacing, mobile layout, and reduced-motion behavior.</li>
+    <li>I will validate my HTML and CSS, test both screen sizes, and run Lighthouse before I submit.</li>
+  </ul>
 
+  <div class="wireframe">
+    <h2>8. Desktop Wireframe</h2>
+    <p>On desktop, I plan to keep the main content lined up on one grid. The hero has the introduction on one side and my photo on the other. The projects use three cards, and the footer has separate columns for navigation, contact, and education.</p>
+    <img src="site-plan-assets/wireframe-desktop.svg" alt="Desktop wireframe with header, hero, profile, projects, and footer sections">
+  </div>
 
-  <h1>Dallin Beus Portfolio Site Plan</h1>
+  <div class="wireframe">
+    <h2>9. Mobile Wireframe</h2>
+    <p>On mobile, I plan to stack the photo and introduction so they are easy to read. The project cards become a vertical list, and the navigation and buttons stay large enough to use on a phone.</p>
+    <img src="site-plan-assets/wireframe-mobile.svg" alt="Mobile wireframe with stacked portfolio sections and project cards">
+  </div>
 
-  <section>
-    <h2>Purpose</h2>
-    <p>
-      This website will present Dallin as a Computer Science major pursuing
-      a research position and preparing for a doctoral program. It will showcase
-      his projects, technical skills, education, experience, interests, and
-      ability to create clear, responsive, user-friendly web experiences.
-    </p>
-  </section>
-
-  <section>
-    <h2>Audience</h2>
-    <p>
-      The intended audience includes potential employers, research mentors,
-      professors, internship coordinators, graduate programs, and future
-      collaborators. Visitors should quickly understand who I am, what I can do,
-      what I have built, and how to contact me.
-    </p>
-  </section>
-
-  <section>
-    <h2>Website Organization</h2>
-    <ol>
-      <li>Home</li>
-      <li>About</li>
-      <li>Skills</li>
-      <li>Projects</li>
-      <li>Experience</li>
-      <li>Fun</li>
-      <li>Contact and Footer</li>
-    </ol>
-    <p>
-      The website will be one flowing page with a bottom navigation bar that
-      allows visitors to jump to each section.
-    </p>
-  </section>
-
-  <section>
-    <h2>Dynamic Elements</h2>
-    <p>
-      JavaScript will control the interactive features of the website. Project
-      cards will be generated from an array of project objects. Visitors will be
-      able to filter projects by categories such as School, Web, and Personal.
-      The About section will use tabs to change the displayed text. The active
-      navigation button will change when a section is selected. A Back to Top
-      button will smoothly scroll the visitor to the beginning of the page.
-    </p>
-
-    <p>
-      The JavaScript will include multiple functions, DOM selection and
-      modification, event listeners, conditional statements, objects, arrays,
-      and array methods such as <code>filter()</code> and
-      <code>forEach()</code>.
-    </p>
-  </section>
-
-  <section>
-    <h2>Color Palette</h2>
-    <ul>
-      <li>Dark green text: #243B2D</li>
-      <li>Forest green: #2F5D43</li>
-      <li>Warm tan background: #F1ECDF</li>
-      <li>Soft cream panels: #FBF9F2</li>
-      <li>Muted brown-gray text: #6C6B59</li>
-      <li>Tan borders: #D7CCB5</li>
-      <li>Soft sage green: #DCE7D8</li>
-      <li>Muddy brown: #927052</li>
-      <li>Burnt orange accent: #B85C38</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Typography</h2>
-    <p>
-      Bold sans-serif text will be used for major headings and navigation.
-      Regular sans-serif text will be used for paragraphs and descriptions.
-      Georgia italic or another restrained serif font will be used for small
-      accent words. A cursive font will be used only for the DB. logo.
-    </p>
-  </section>
-
-  <section>
-    <h2>Images and Branding</h2>
-    <ul>
-      <li>Professional profile photograph</li>
-      <li>Project screenshots</li>
-      <li>Workspace or study photograph</li>
-      <li>Outdoor or hobby photograph</li>
-      <li>DB. logo mark</li>
-      <li>Favicon using the DB. initials</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2>Wireframes</h2>
-    <p>
-      The wireframes show both the desktop and mobile versions of the one-page
-      portfolio. They show the location of the navigation, profile image,
-      buttons, About section, Skills section, Projects section, Experience,
-      Fun section, and Contact footer.
-    </p>
-
-    <img src="full_web.png" alt="Desktop portfolio wireframe">
-    <img src="phone_version (1).png" alt="Mobile portfolio wireframe">
-  </section>
-
-  <section>
-    <h2>Responsive Design Plan</h2>
-    <p>
-      The site will be designed mobile first. On smaller screens, content will
-      stack vertically, project cards will become one column, and the bottom
-      navigation will remain easy to use. On larger screens, the hero,
-      projects, skills, and footer will use multiple columns.
-    </p>
-  </section>
-
-
-  </main>
+  <p class="footer">Prepared for WDD 131 Final Project Planning. The final site will be hosted through GitHub Pages.</p>
 </body>
 </html>

@@ -16,7 +16,10 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
         <a class="brand-link" href="#about" aria-label="Dallin Beus, return to the top of the page">
-            <img class="icon" src="logo.png" alt="DB logo">
+            <picture>
+                <source srcset="logo.webp" type="image/webp">
+                <img class="icon" src="logo.png" alt="DB logo" width="64" height="64">
+            </picture>
         </a>
         <nav class="nav-bar" id="site-nav" aria-label="Primary navigation">
             <ul id="nav-links"></ul>
@@ -33,7 +36,10 @@
                     <div class="hero-button" id="hero-buttons"></div>
                 </div>
                 <div class="photo-wrap">
-                    <img class="hero-image" src="my_image_best.jpg" alt="Dallin Beus smiling">
+                    <picture>
+                        <source srcset="my_image_best.webp" type="image/webp">
+                        <img class="hero-image" src="my_image_best.jpg" alt="Dallin Beus smiling" width="600" height="750" fetchpriority="high">
+                    </picture>
                 </div>
             </div>
 
@@ -43,12 +49,16 @@
             </div>
         </section>
 
-        <section id="get-to-know" class="section-boxed section-centered" aria-labelledby="get-to-know-heading-title">
+        <section id="get-to-know" class="section-boxed section-centered" aria-labelledby="get-to-know-a11y-title">
+            <h2 id="get-to-know-a11y-title" class="visually-hidden">Get to know Dallin</h2>
             <div id="get-to-know-heading"></div>
 
             <div class="profile-grid">
                 <div class="photo-wrap photo-wrap-small">
-                    <img class="hero-image" src="my_image_best.jpg" alt="">
+                    <picture>
+                        <source srcset="my_image_best.webp" type="image/webp">
+                        <img class="hero-image" src="my_image_best.jpg" alt="" width="600" height="750" loading="lazy" decoding="async">
+                    </picture>
                 </div>
 
                 <div class="profile-content">
@@ -59,26 +69,33 @@
             </div>
         </section>
 
-        <section id="skills" class="section" aria-labelledby="skills-heading-title">
+        <section id="skills" class="section" aria-labelledby="skills-a11y-title">
+            <h2 id="skills-a11y-title" class="visually-hidden">Skills</h2>
             <div class="section-header" id="skills-heading"></div>
-            <div class="filters" id="skills-filters" data-group="skills"></div>
+            <div class="filters" id="skills-filters" data-group="skills" role="group" aria-label="Filter skills"></div>
             <div class="skill-grid" id="skills-grid"></div>
         </section>
 
-        <section id="projects" class="section-boxed section-centered" aria-labelledby="projects-heading-title">
+        <section id="projects" class="section-boxed section-centered" aria-labelledby="projects-a11y-title">
+            <h2 id="projects-a11y-title" class="visually-hidden">Projects</h2>
             <div id="projects-heading"></div>
-            <div class="filters filters-centered" id="projects-filters" data-group="projects"></div>
+            <div class="filters filters-centered" id="projects-filters" data-group="projects" role="group" aria-label="Filter projects"></div>
             <div class="project-grid" id="projects-grid"></div>
+            <a class="project-page-link btn btn-outline" href="projects/projects.html">
+                View all project case studies →
+            </a>
         </section>
 
         <div class="divider-line"><a class="divider-arrow" href="#experience" aria-label="Continue to the experience section">↓</a></div>
 
-        <section id="experience" class="section" aria-labelledby="experience-heading-title">
+        <section id="experience" class="section" aria-labelledby="experience-a11y-title">
+            <h2 id="experience-a11y-title" class="visually-hidden">Experience</h2>
             <div class="section-header" id="experience-heading"></div>
             <div id="experience-list"></div>
         </section>
 
-        <section id="fun" class="section-boxed" aria-labelledby="fun-heading-title">
+        <section id="fun" class="section-boxed" aria-labelledby="fun-a11y-title">
+            <h2 id="fun-a11y-title" class="visually-hidden">Fun side</h2>
             <div class="section-header" id="fun-heading"></div>
             <div class="fun-grid" id="fun-grid"></div>
             <div id="fun-fact-area">
@@ -102,7 +119,11 @@
         <div class="footer-columns">
             <div>
                 <h3 class="footer-brand">Dallin Beus.</h3>
-                <p>Still learning.<br><strong>Still building.</strong><br>Computer Science major exploring thoughtful design and practical technology.</p>
+                <p>
+                    Studying deeply.<br>
+                    <strong>Building toward discovery.</strong><br>
+                    Exploring artificial intelligence, machine learning, and the future of research.
+                </p>
                 <div class="footer-socials" id="footer-socials"></div>
             </div>
 

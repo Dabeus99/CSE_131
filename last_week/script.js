@@ -9,14 +9,14 @@ const siteInfo = {
 const navLinks = [
     { label: "About", href: "#about" },
     { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
+    { label: "Projects", href: "projects/projects.html" },
     { label: "Experience", href: "#experience" },
     { label: "Fun", href: "#fun" },
     { label: "Contact", href: "#contact" }
 ];
 
 const heroButtons = [
-    { text: "View My Projects", href: "#projects", style: "btn-primary" },
+    { text: "View Project Case Studies", href: "projects/projects.html", style: "btn-primary" },
     { text: "Download Resume", href: "Dallin_Beus_Resume.pdf", style: "btn-outline" }
 ];
 
@@ -33,31 +33,50 @@ const skills = [
 
 const projects = [
     {
-        title: "Eternal Quest",
-        description: "A C# goal tracker built with inheritance and polymorphism.",
-        category: "school",
-        featured: true,
-        tags: ["School", "C#", "OOP"],
+        title: "Watermark Builder",
+        description: "A software project for applying customizable watermarks to uploaded images.",
+        category: "software",
+        status: "Archived prototype",
+        image: "projects/watermark-builder-code.png",
+        imageAlt: "Python code from the Watermark Builder backend showing cloud storage, database, and notification services.",
+        featured: false,
+        tags: ["Software", "HTML", "Python", "AWS"],
         details: [
-            { term: "Goal:", text: "Track simple, eternal, and checklist goals." },
-            { term: "Built:", text: "Menu loop, save and load, and a leveling system." },
-            { term: "Learned:", text: "How base classes remove duplicate code." }
+            { term: "Goal:", text: "Apply watermark text to an uploaded image with adjustable placement and styling." },
+            { term: "Built:", text: "A browser interface connected to backend image processing and cloud services." },
+            { term: "Note:", text: "The original backend is no longer active, but the repository preserves the project structure and implementation." }
         ],
-        codeUrl: "https://github.com/Dabeus99"
+        codeUrl: "https://github.com/Dabeus99/watermark_builder"
     },
     {
-        title: "Portfolio Site",
-        description: "A responsive portfolio built with HTML, CSS, and JavaScript.",
-        category: "web",
+        title: "Photo to Google Business",
+        description: "An in-progress workflow for turning job-site photos into reviewable Google Business Profile post drafts.",
+        category: "software",
+        status: "In progress",
+        image: "projects/photo-to-google-business-workflow.png",
+        imageAlt: "Workflow showing a job-site photo moving through local AI, calendar matching, human review, and a planned Google Business post.",
         featured: false,
-        tags: ["Web"]
+        tags: ["Software", "Python", "Local AI"],
+        details: [
+            { term: "Goal:", text: "Connect job-site photos with business context and create useful post drafts." },
+            { term: "Current stage:", text: "A simple local-model prototype can receive an image and produce an image with text." },
+            { term: "Next step:", text: "Explore calendar matching, location and time information, and a fast human review before publishing." }
+        ]
     },
     {
-        title: "Personal Project",
-        description: "A place to experiment with an idea, hobby, or visual concept.",
-        category: "personal",
+        title: "The Advancement of the Perceptron",
+        description: "Independent research into layered physical models that help students understand how AI systems work.",
+        category: "research",
+        status: "Independent research",
+        image: "projects/perceptron-model.png",
+        imageAlt: "Diagram of a perceptron showing inputs, weights, weighted sum, activation function, and output.",
         featured: false,
-        tags: ["Personal"]
+        tags: ["Research", "AI education", "Abstraction"],
+        details: [
+            { term: "Question:", text: "What explanatory models already exist for teaching the inner workings of AI?" },
+            { term: "Approach:", text: "Study research papers and existing teaching methods before designing a physical representation." },
+            { term: "Goal:", text: "Create layers of abstraction that allow students to unwrap an AI system from its broadest view to its internal processes." }
+        ]
     }
 ];
 
@@ -65,14 +84,14 @@ const experiences = [
     {
         date: "2026—Now",
         title: "Computer Science Student",
-        description: "Developing programming, web design, and problem-solving skills through coursework and personal projects.",
+        description: "Developing programming, mathematical reasoning, and theoretical understanding through coursework, personal research, and software projects.",
         tag: "Education"
     },
     {
         date: "Previous",
-        title: "Work, service, or leadership experience",
-        description: "Replace this with a role that shows communication, responsibility, or teamwork.",
-        tag: "Experience"
+        title: "Missionary Leader and Trainer",
+        description: "Served a two-year mission while developing leadership, communication, teaching, and training skills. Supported and trained other missionaries while serving the local community.",
+        tag: "Service & Leadership"
     }
 ];
 
@@ -81,28 +100,28 @@ const funTiles = [
         key: "family",
         title: "Family",
         subtitle: "The people who keep me grounded",
-        image: "family_shot.jfif",
+        image: "706813577_10243726275282582_2831035564082490952_n.jpg",
         alt: "Dallin with family"
     },
     {
         key: "personality",
         title: "Fun Times",
         subtitle: "I do not take myself too seriously",
-        image: "fun_times.jfif",
+        image: "fun_times.webp",
         alt: "Dallin enjoying a funny moment"
     },
     {
         key: "family-member",
         title: "Family",
         subtitle: "The people who have supported me",
-        image: "mother.jfif",
+        image: "mother.webp",
         alt: "Dallin with his mother"
     },
     {
         key: "professional",
         title: "Outside the Work",
-        subtitle: "A little more about me",
-        image: "professional.jfif",
+        subtitle: "A glimpse beyond the projects",
+        image: "professional.webp",
         alt: "Dallin in a personal portrait"
     }
 ];
@@ -115,31 +134,30 @@ const funFacts = [
     "I enjoy freestyle roller dancing, which involves dancing on roller skates.",
     "I am trained in the physical components of yoga and earned a certification from my instructor.",
     "My favorite place I have visited is Alaska, where I spent an entire summer with my family.",
-    "School turn me into a movie buff. I enjoy searching across many genres for well-told stories.",
+    "School turned me into a movie buff. I enjoy searching across many genres for well-told stories.",
     "My favorite book series is currently Red Rising.",
     "I enjoy older-style music with strong vocal performances.",
-    "I enjoy musicals",
+    "I enjoy musicals and some opera.",
     "I am working toward the goal of entering a doctoral program.",
     "I am surprisingly good at building muscle. I rarely go to the gym, but I am naturally athletic.",
-
-
+    
 ];
 
 const profileTabs = [
     {
         id: "personal",
         label: "Personal",
-        text: "Learn about the interests and experiences that have shaped who I am."
+        text: "I am a small-town Idaho native who grew up playing football, wrestling, and track. I am an Eagle Scout, served a two-year mission, taught yoga for a year, and enjoy freestyle roller skating—dancing while skating. One of my favorite memories is spending a summer in Alaska fishing and spending time with extended family. I am also an enthusiastic studier who sometimes spends school breaks learning for fun, which my family and friends have learned to accept as part of who I am."
     },
     {
         id: "professional",
         label: "Professional",
-        text: "Learn about my Computer Science education, research goals, and professional direction."
+        text: "I am most interested in research and discovery, especially in artificial intelligence and machine learning. I want to experiment with emerging technologies and explore questions at the frontier of the field. Mathematics is currently my strongest ability, and I am expanding my programming skills in C#, Python, and JavaScript while learning how to conduct effective research. My long-term goal is to study advances in AI and machine learning that can lead to practical and meaningful discoveries."
     },
     {
         id: "approach",
         label: "Approach",
-        text: "See how I use organization, creativity, and problem solving when building technology."
+        text: "When I encounter a difficult problem, I first look for someone with relevant experience who can help me move forward. I then study what is already known in the field before testing my own ideas. When I need to learn something new, I usually begin with people and reliable online resources, then use AI tools as an additional way to explore and clarify the subject. Persistence has shaped the way I work; I have often taught myself mathematics and programming when a class teaching style did not match the way I learn. To me, quality work means giving my best effort while continuing to improve."
     }
 ];
 
@@ -170,8 +188,8 @@ const contactItems = [
 ];
 
 const education = {
-    text: "Computer Science major at Brigham Young University Idaho.",
-    learning: "web development, programming, and user-centered design."
+    text: "Computer Science major at Brigham Young University–Idaho.",
+    learning: "programming, with a focus on mathematics, theory, artificial intelligence, and machine learning."
 };
 
 const sectionContent = {
@@ -353,6 +371,10 @@ function createProjectCard(project) {
         ? `<span class="project-tag">Featured</span>`
         : "";
 
+    const statusBadge = project.status
+        ? `<span class="project-status">${escapeHtml(project.status)}</span>`
+        : "";
+
     const details = project.details
         ? `
             <dl class="project-details">
@@ -383,11 +405,18 @@ function createProjectCard(project) {
                  data-category="${escapeHtml(project.category)}">
 
             <div class="project-image">
-                ${project.featured ? "Featured project image" : "Project image"}
+                <img
+                    class="project-card-image"
+                    src="${escapeHtml(project.image)}"
+                    alt="${escapeHtml(project.imageAlt)}"
+                    loading="lazy"
+                    decoding="async"
+                >
             </div>
 
             <div class="project-info">
                 ${featuredBadge}
+                ${statusBadge}
                 <h3>${escapeHtml(project.title)}</h3>
                 <p>${escapeHtml(project.description)}</p>
                 ${details}
@@ -419,6 +448,8 @@ function createFunTile(tile) {
             <img
                 src="${escapeHtml(tile.image)}"
                 alt="${escapeHtml(tile.alt)}"
+                loading="lazy"
+                decoding="async"
             >
             <div class="fun-tile-content">
                 <h3>${escapeHtml(tile.title)}</h3>
@@ -465,7 +496,8 @@ function createSocialLink(social) {
 
     return `
         <a href="${escapeHtml(social.url)}"
-           title="${escapeHtml(social.title)}"${newTab}>
+           title="${escapeHtml(social.title)}"
+           aria-label="${escapeHtml(social.title)}"${newTab}>
             ${escapeHtml(social.label)}
         </a>
     `;

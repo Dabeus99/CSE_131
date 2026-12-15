@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Dallin Beus</title>
+    <meta name="description" content="Project case studies by Dallin Beus, a Computer Science major preparing for doctoral research.">
+    <meta name="theme-color" content="#2F5D43">
+    <link rel="icon" type="image/png" href="../logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="projects.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="projects-header">
+        <a class="brand-link" href="../index.html" aria-label="Return to Dallin Beus portfolio home">
+            <picture>
+                <source srcset="../logo.webp" type="image/webp">
+                <img class="icon" src="../logo.png" alt="DB logo" width="64" height="64">
+            </picture>
+        </a>
+
+        <nav class="nav-bar" aria-label="Primary navigation">
+            <ul>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#skills">Skills</a></li>
+                <li><a class="active" href="projects.html" aria-current="page">Projects</a></li>
+                <li><a href="../index.html#experience">Experience</a></li>
+                <li><a href="../index.html#fun">Fun</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" class="projects-main">
+        <section class="projects-intro" aria-labelledby="projects-title">
+            <span class="section-label">Selected work</span>
+            <h1 id="projects-title">Projects I've <span>built.</span></h1>
+            <p>
+                A closer look at the problems I have explored, the tools I have used,
+                and the lessons I have carried into my next project.
+            </p>
+            <a class="back-link" href="../index.html">← Return to main portfolio</a>
+        </section>
+
+        <section class="featured-project project-placeholder" aria-labelledby="featured-placeholder-title">
+            <div>
+                <span class="section-label">Featured project</span>
+                <h2 id="featured-placeholder-title">Project details <span>coming soon.</span></h2>
+                <p>This space is reserved for the next completed project case study.</p>
+            </div>
+        </section>
+
+        <section class="project-list" aria-labelledby="other-projects-title">
+            <div class="section-heading-row">
+                <div>
+                    <span class="section-label">More work</span>
+                    <h2 id="other-projects-title">Other <span>projects.</span></h2>
+                </div>
+                <p>Smaller projects that show how I practice, experiment, and keep learning.</p>
+            </div>
+
+            <div class="project-list-grid">
+                <article class="project-summary">
+                    <figure class="project-visual project-visual-image project-visual-code">
+                        <img
+                            src="watermark-builder-code.png"
+                            alt="Python code from the Watermark Builder backend showing cloud storage, database, and notification services."
+                        >
+                    </figure>
+                    <div class="project-summary-content">
+                        <span class="project-status">Archived prototype</span>
+                        <h3>Watermark Builder</h3>
+                        <p>
+                            A software project that accepts an uploaded image and watermark
+                            settings, then sends the image through backend processing.
+                        </p>
+                        <p class="project-note">
+                            The original backend is no longer active, but the repository
+                            preserves the implementation and architecture.
+                        </p>
+                        <a class="project-link" href="https://github.com/Dabeus99/watermark_builder" target="_blank" rel="noopener noreferrer">
+                            View repository →
+                        </a>
+                    </div>
+                </article>
+
+                <article class="project-summary">
+                    <figure class="project-visual project-visual-workflow">
+                        <img
+                            src="photo-to-google-business-workflow.png"
+                            alt="Workflow showing a job-site photo moving through local AI, calendar matching, human review, and a planned Google Business post."
+                        >
+                    </figure>
+                    <div class="project-summary-content">
+                        <span class="project-status">In progress</span>
+                        <h3>Photo to Google Business</h3>
+                        <p>
+                            A planned workflow that uses a local AI model to turn job-site
+                            photos into reviewable Google Business Profile post drafts.
+                        </p>
+                        <p class="project-note">
+                            The current prototype can receive an image and return an image
+                            with generated text. Calendar matching and publishing workflows
+                            are planned next.
+                        </p>
+                        <a class="project-link" href="mailto:beu22005@byui.edu">Ask about the process →</a>
+                    </div>
+                </article>
+
+                <article class="project-summary project-summary-wide">
+                    <figure class="project-visual project-visual-image project-visual-research">
+                        <img
+                            src="perceptron-model.png"
+                            alt="Diagram of a perceptron showing inputs, weights, weighted sum, activation function, and output."
+                        >
+                    </figure>
+                    <div class="project-summary-content">
+                        <span class="project-status">Independent research</span>
+                        <h3>The Advancement of the Perceptron</h3>
+                        <p>
+                            Research into whether a layered digital or physical model could
+                            help students understand how artificial intelligence works.
+                        </p>
+                        <p class="project-note">
+                            The current stage is a review of research papers and existing
+                            teaching methods. The long-term goal is a model students can
+                            unwrap from broad concepts to internal AI processes.
+                        </p>
+                        <a class="project-link" href="mailto:beu22005@byui.edu">Discuss the research →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="projects-contact" aria-labelledby="projects-contact-title">
+            <span class="section-label">Next conversation</span>
+            <h2 id="projects-contact-title">Interested in the process?</h2>
+            <p>
+                I am preparing for doctoral research and welcome conversations about
+                technology, problem solving, and meaningful projects.
+            </p>
+            <a class="btn btn-primary" href="mailto:beu22005@byui.edu">Contact me →</a>
+        </section>
+    </main>
+
+    <footer class="projects-footer">
+        <p>© 2026 Dallin Beus. All rights reserved.</p>
+        <a href="../index.html">Return to portfolio ↑</a>
+    </footer>
+</body>
+</html>

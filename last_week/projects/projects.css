@@ -62,39 +62,6 @@
     transform: translateY(-2px);
 }
 
-.featured-project {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    overflow: hidden;
-    border: 1px solid var(--tan-border);
-    border-radius: 2rem;
-    background-color: var(--soft-cream);
-    box-shadow: 10px 10px 0 rgba(184, 92, 56, 0.18);
-}
-
-.project-placeholder {
-    display: block;
-    min-height: 220px;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    background-color: var(--soft-sage);
-    box-shadow: none;
-}
-
-.project-placeholder h2 {
-    margin: 1rem 0 0.75rem;
-    color: var(--dark-green);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-}
-
-.project-placeholder h2 span {
-    color: var(--muddy-brown);
-}
-
-.project-placeholder p {
-    color: var(--muted-text);
-    line-height: 1.6;
-}
-
 .project-visual {
     display: flex;
     flex-direction: column;
@@ -102,33 +69,6 @@
     min-height: 240px;
     padding: 1.5rem;
     color: var(--soft-cream);
-}
-
-.project-visual-featured {
-    min-height: 420px;
-    background:
-        linear-gradient(145deg, rgba(36, 59, 45, 0.88), rgba(47, 93, 67, 0.65)),
-        repeating-linear-gradient(135deg, transparent 0 24px, rgba(241, 236, 223, 0.08) 25px 26px),
-        var(--forest-green);
-}
-
-.project-visual strong {
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-style: italic;
-    line-height: 0.9;
-}
-
-.visual-label,
-.visual-code {
-    font-size: 0.75rem;
-    font-weight: bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-}
-
-.project-case-study {
-    padding: clamp(1.5rem, 4vw, 3rem);
 }
 
 .project-status,
@@ -142,13 +82,6 @@
     font-weight: bold;
 }
 
-.project-case-study h2 {
-    margin: 1rem 0 0.75rem;
-    color: var(--dark-green);
-    font-size: clamp(2rem, 4vw, 3rem);
-}
-
-.project-case-study > p,
 .project-summary-content p {
     color: var(--muted-text);
     line-height: 1.6;
@@ -157,23 +90,6 @@
 .project-note {
     margin-top: 0.75rem;
     font-size: 0.9rem;
-}
-
-.case-details {
-    display: grid;
-    gap: 1rem;
-    margin: 1.5rem 0;
-}
-
-.case-details dt {
-    margin-bottom: 0.25rem;
-    color: var(--forest-green);
-    font-weight: bold;
-}
-
-.case-details dd {
-    color: var(--muted-text);
-    line-height: 1.5;
 }
 
 .project-tags {
@@ -323,14 +239,9 @@
         align-items: flex-start;
     }
 
-    .featured-project,
     .project-list-grid,
     .project-summary-wide {
         grid-template-columns: 1fr;
-    }
-
-    .project-visual-featured {
-        min-height: 300px;
     }
 
     .section-heading-row {

@@ -798,19 +798,19 @@ footer {
 }
 
 .footer-columns li {
-    margin-bottom: 0.65rem;
-    line-height: 1.4;
+    margin-bottom: 0.8rem;
+    line-height: 1.55;
 }
 
 .footer-columns p {
-    margin-bottom: 0.75rem;
-    line-height: 1.5;
+    margin-bottom: 1rem;
+    line-height: 1.7;
 }
 
 .footer-columns p,
 .footer-columns a {
     font-size: 0.8rem;
-    line-height: 1.5;
+    line-height: 1.65;
     color: var(--muted-text);
     text-transform: none;
 }
